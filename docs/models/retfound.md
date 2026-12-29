@@ -116,6 +116,8 @@ These are the authors' measurements, not this atlas's.
 ## 11. Notes
 
 - The authors' own words for the systemic tasks are that overall performance "was limited".
+- **Cardiovascular versions by other groups:** RetiAF, for atrial fibrillation, and HyMNet, for
+  hypertension, both with weights. See [CVD.md](../CVD.md) §4.
 - Copies exist on Hugging Face and Kaggle under other accounts. Use the authors' records above.
 - [RETFound Plus](retfound-plus.md), [RETFound-Green](retfound-green.md) and
   [RETFound-DE](retfound-de.md) are separate models by overlapping or different groups, not versions

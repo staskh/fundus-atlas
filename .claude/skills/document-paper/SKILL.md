@@ -19,6 +19,9 @@ also does one of the jobs in section 2's kind table — Bankhead 2012 is the wor
 the ARIA project paper *and* the definition of record for vessel calibre, so it has both pages,
 cross-linked.
 
+**A cardiovascular association or prediction study** goes in `docs/CVD.md` as a row, by the
+`document-cvd` skill. It gets a page here as well only when it passes section 3 below.
+
 **One paper, one page.** A preprint and its journal version are one entry, with both links. An
 earlier conference version of the same work is noted on that page, not given a page of its own.
 

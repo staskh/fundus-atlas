@@ -109,9 +109,10 @@ different people with different definitions, so **the rows cannot be ranked agai
 | [RETFound Plus](models/retfound-plus.md) | 5-year stroke; heart attack; hypertension | C-index 0.812; 0.944; 0.753 | Weaker than internal; levels not recorded here |
 | [RFM](models/rfm.md) | 3-year heart attack; ischaemic stroke | AUROC 0.665; 0.677 | AUROC 0.664; 0.685 (UK Biobank) |
 
-No comparison with an established clinical risk score was found for any of them, and **no
-cardiovascular version of any of these models was found for download**. The other eleven pages record
-no cardiovascular test in the material read.
+No comparison with an established clinical risk score was found for any of them, and
+**none of these authors was found to publish a cardiovascular version**. Two other groups have published one
+built on RETFound, for atrial fibrillation and for hypertension: see [CVD.md](CVD.md) §4. The other eleven
+pages record no cardiovascular test in the material read.
 
 ## 2. How to read this table
 

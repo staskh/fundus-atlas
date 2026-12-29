@@ -9,7 +9,8 @@ This is not a bibliography of every paper the other catalogues cite. The describ
 dataset, model or project stays on that entry's page. A paper gets a **detail page** only when a
 reader would change how they interpret a number, a mask or a comparison after reading it. Every
 other publication this atlas already mentions is listed in section 4, pointing at the page that
-holds the citation.
+holds the citation. Studies linking fundus photographs to cardiovascular disease are rows in
+[CVD.md](CVD.md).
 
 Four things about this catalogue are worth reading before the table.
 

@@ -40,7 +40,7 @@ illumination and focus than any tabletop dataset here.
 | --- | --- | --- | --- |
 | Quality | Per photograph | — | The reason the dataset matters for the quality models here |
 | Disease | Per eye | — | Diabetic-retinopathy grades |
-| Other labels | — | — | Demographics, as in BRSET |
+| Other labels | — | — | Demographics, and **self-reported illness per patient**: hypertension (914 of 1,291), heart attack (98), vascular disease (217), kidney disease (46), smoking, obesity. Every patient has diabetes. See [CVD.md](../CVD.md) §3 |
 
 ## 5. Inheritance
 

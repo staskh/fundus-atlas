@@ -26,6 +26,9 @@ It maps the field:
 - **1.7 Papers** — published work a reader needs in order to interpret a measurement, a comparison
   or a pitfall: the formula papers, not a bibliography of every citation. `docs/PAPERS.md` also
   indexes the describing papers that stay on dataset, model and project pages.
+- **1.8 Cardiovascular disease** — `docs/CVD.md`: published studies linking a fundus photograph to
+  cardiovascular disease, and the datasets, models and code available for it. A record of other
+  people's work; this atlas trains no predictor.
 
 Pages in sections 1.2 to 1.4 state what a model, calculation, or project *claims* against what it
 *does*.
@@ -121,6 +124,8 @@ Skills that exist today:
 - **5.17** `fetch-disc-estimation` — each photograph's optic disc and cup, centre and equivalent
   radius in the crop, estimated by the SegFormer disc-and-cup model: the command, the CSV
   indexed by image key and its sidecar JSON, committed under `results/disc_estimation/`.
+- **5.18** `document-cvd` — recording a cardiovascular study, dataset, model or project as a row in
+  `docs/CVD.md`, and when it needs a detail page as well.
 
 The three benchmark skills each hold the rules common to every benchmark, and **a file per
 benchmark beside them** — `build-benchmark/quality.md` and its siblings — holding what is true of
@@ -147,7 +152,7 @@ one-off format inline.
 Catalogues live under `docs/`: `PROJECTS.md` and `projects/` for pipelines, `MODELS.md` and
 `models/` for models, `BIOMARKERS.md`, `BIOMARKER-NAMES.md` and `biomarkers/` for measurements,
 `DATASETS.md` and `datasets/` for image collections, `PAPERS.md` and `papers/` for the publications that change how
-those entries should be read, and `BENCHMARKS.md` and `benchmarks/` for each benchmark's
+those entries should be read, `CVD.md` for cardiovascular evidence, and `BENCHMARKS.md` and `benchmarks/` for each benchmark's
 configuration and results pages. Each summary table and its detail pages are maintained together,
 per the skills in section 5.
 

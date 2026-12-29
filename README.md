@@ -29,8 +29,10 @@ against what it actually does, and measures them on the same terms.
 7. **[Papers](docs/PAPERS.md)** — published work that changes how a measurement, a mask or a
    comparison in the rows above should be read: the formula papers, plus an index of every other
    publication already cited on a dataset, model or project page.
+8. **[Cardiovascular disease](docs/CVD.md)** — published studies linking a fundus photograph to
+   heart and blood-vessel disease, and the datasets, models and code available for it.
 
-Each of those is one summary table with a page behind every row. The measurements live in section 4.
+Each of the first seven is one summary table with a page behind every row. The measurements live in section 4.
 
 ## 2. What this project is not
 

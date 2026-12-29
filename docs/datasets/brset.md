@@ -42,7 +42,7 @@ Helper code: <https://github.com/luisnakayama/BRSET>.
 | --- | --- | --- | --- |
 | Quality | Per photograph | — | Focus, illumination, image field and artefact flags — four separate judgements rather than one grade |
 | Disease | Per eye | — | Multi-label, plus diabetic-retinopathy grades in two schemes |
-| Other labels | — | — | Anatomical flags, and **patient demographics** — age, sex, and comorbidity data |
+| Other labels | — | — | Anatomical flags, and **patient demographics** — age, sex, and other illnesses as **free text the patient reported**, not coded fields. See [CVD.md](../CVD.md) §3 |
 
 ## 5. Inheritance
 
