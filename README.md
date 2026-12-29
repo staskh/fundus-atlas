@@ -14,7 +14,8 @@ against what it actually does, and measures them on the same terms.
 1. **[Datasets](docs/DATASETS.md)** — the public collections of fundus photographs: who owns each
    one, the license it carries, and what has actually been annotated in it.
 2. **[Segmentation models](docs/MODELS.md)** — software that traces anatomy in a photograph: the
-   blood vessels, arteries as distinct from veins, and the optic disc and cup.
+   blood vessels, arteries as distinct from veins, and the optic disc and cup — and the foundation
+   models, general-purpose encoders that others adapt to a task.
 3. **[Biomarker calculations](docs/BIOMARKERS.md)** — methods that turn those tracings into numbers,
    such as vessel width and CRAE.
 4. **[Projects](docs/PROJECTS.md)** — publicly available pipelines that combine several models and

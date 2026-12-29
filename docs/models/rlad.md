@@ -155,7 +155,7 @@ near-domain and out-of-domain datasets:
 | **SwinV2-large + RLAD** | 83.4 | **80.7** | **72.5** |
 
 The abstract's headline is that RLAD data "improved generalization in retinal vessel segmentation by
-up to 8.1%". The largest absolute gain in their own table is RETFound out-of-domain, 65.2 → 69.9.
+up to 8.1%". RETFound is a separate foundation model with [its own page](retfound.md). The largest absolute gain in their own table is RETFound out-of-domain, 65.2 → 69.9.
 
 **† is the authors' own mark, and it is a claim about software catalogued here**: they annotate the
 AutoMorph rows as "indicates data leakage during training" — that is, they believe AutoMorph's

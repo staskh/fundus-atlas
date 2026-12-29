@@ -136,7 +136,11 @@ loses 0.15% the same way; Remidio is round.
 
 ## 6. Use as a benchmark
 
-- **Catalogued models trained on these images:** None established — **held out of every model here**.
+- **Catalogued models trained on these images:** None established among the segmentation and quality models —
+  **held out of every disc-and-cup model here**.
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md) and
+  [UrFound](../models/urfound.md) were pre-trained on these photographs, so a result here is not
+  held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** No.
 - **What it can answer:** a five-reader human ceiling on disc, cup and the glaucoma decision itself,
   on an Indian population and three cameras including a handheld — with a permissive licence, which
@@ -177,7 +181,8 @@ loses 0.15% the same way; Remidio is round.
 ## 8. Notes
 
 - Of the multi-reader disc/cup datasets here, this is the one to reach for first: five readers, three
-  cameras, CC BY 4.0, and held out of everything.
+  cameras, CC BY 4.0, and held out of every
+  disc-and-cup model.
 
 ---
 

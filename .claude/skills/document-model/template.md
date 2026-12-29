@@ -22,7 +22,7 @@ Say in a sentence why it exists — what it does differently from the models tha
 
 ## 4. What it produces
 
-- **Purpose:** <quality | vessels | artery/vein | disc/cup | other>
+- **Purpose:** <quality | vessels | artery/vein | disc/cup | other | foundation>
 - **Output classes:** <exactly as emitted, e.g. background, artery, vein, crossings>
 - **Input grid:** <W×H in pixels, and how the image is brought to it: resize / resize with padding / centre crop / patches>
 - **Output grid:** <W×H of the returned mask, and whether it is resampled back to the original image size>

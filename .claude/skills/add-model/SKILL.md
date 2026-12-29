@@ -56,7 +56,7 @@ are the benchmark's job, and keeping them out is what makes two adapters compara
 ```python
 class SomethingQuality:
     slug = "something-quality"     # exactly the catalogue page's slug
-    purpose = "quality"            # one of the five purpose classes
+    purpose = "quality"            # one of the purpose classes
     grid = 512                     # the store size it reads
 
     def declare(self) -> dict      # static facts; no disk, no network

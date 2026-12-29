@@ -124,6 +124,9 @@ stays here and in the fetcher, which is what makes this comparison possible at a
   [GAMMA](gamma.md), and of the
   [Hugging Face SegFormer](../models/segformer-disc-cup.md), which trained on REFUGE. [RLAD](../models/rlad.md)
   generates from it, so any model augmented with RLAD images has seen these photographs indirectly.
+  **Foundation models:** [FLAIR](../models/flair.md) and [KeepFIT](../models/keepfit.md) were
+  pre-trained on these photographs, so a result here is not held out for them, nor for a model built
+  on them.
 - **Below a model's measuring grid:** No.
 - **What it can answer:** genuine generalisation for the disc-and-cup models in this catalogue, and
   the human agreement ceiling those models should be read against. Of everything here it is the best

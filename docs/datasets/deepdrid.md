@@ -142,8 +142,12 @@ ophthalmologists on hundreds of images they passed as diagnosable.
 
 ## 6. Use as a benchmark
 
-- **Catalogued models trained on these images:** None established — held out of both quality models
-  here.
+- **Catalogued models trained on these images:** [Fundus Image Toolbox quality](../models/fit-quality.md)
+  trained on it and reports its own test-split score. It is held out of the quality models that trained
+  on [EyeQ](eyeq.md).
+  **Foundation models:** [UrFound](../models/urfound.md) and [RetiZero](../models/retizero.md) were
+  pre-trained on these photographs, so a result here is not held out for them, nor for a model built
+  on them.
 - **Below a model's measuring grid:** Mixed.
 - **What it can answer:** two things nothing else does — whether a quality model agrees with itself
   across two views of one eye, and whether its errors track the artefact, clarity and field

@@ -168,26 +168,44 @@ Papers that describe a catalogued model and are not already in section 4.1.
 | Paper | Year | What it described | Recorded on |
 | --- | --- | --- | --- |
 | Ahmed 2025 | 2025 | LHU-VT | [LHU-VT](models/lhu-vt.md) |
+| Du 2024 | 2024 | RET-CLIP | [RET-CLIP](models/ret-clip.md) |
+| Engelmann 2025 | 2025 | RETFound-Green | [RETFound-Green](models/retfound-green.md) |
 | Engelmann et al. | — | QuickQual (no DOI established) | [QuickQual](models/quickqual.md); [QuickQual-MEME](models/quickqual-meme.md) |
+| Fajtl 2026 | 2026 | RFM (preprint) | [RFM](models/rfm.md) |
 | Galdran 2020 | 2020 | LWNet; Big W-Net; the AutoMorph disc/cup architecture | [LWNet](models/lwnet.md); [Big W-Net](models/big-wnet.md); [AutoMorph disc/cup](models/automorph-disc-cup.md) |
 | Gervelmeyer 2025 | 2025 | Fundus Image Toolbox | [FIT quality](models/fit-quality.md); [FIT fovea/OD](models/fit-fovea-od.md) |
+| Jang 2024 | 2024 | M-FunFound (preprint) | [M-FunFound](models/m-funfound.md) |
 | Jiang 2026 | 2026 | LCNet | [LCNet](models/lcnet.md) |
 | Köhler 2024 | 2024 | FR-UNet ensemble; mask QC | [FR-UNet](models/frunet-fives.md) |
+| Lee 2025 | 2025 | PRETI | [PRETI](models/preti.md) |
 | Lei 2021 | 2021 | ISFA | [ISFA](models/isfa.md) |
 | Liu 2022 | 2022 | FR-UNet architecture | [FR-UNet](models/frunet-fives.md) |
 | Liu 2022 | 2022 | SuperRetina | [SuperRetina](models/superretina.md) |
+| Qiu 2024 | 2024 | VisionFM | [VisionFM](models/visionfm.md) |
+| Shi 2025 | 2025 | EyeCLIP | [EyeCLIP](models/eyeclip.md) |
+| Silva-Rodríguez 2025 | 2025 | FLAIR | [FLAIR](models/flair.md) |
 | Sobhan 2026 | 2026 | LightVesselNet | [LightVesselNet](models/lightvesselnet.md) |
+| Sun 2025 | 2025 | RETFound-DE | [RETFound-DE](models/retfound-de.md) |
 | Vargas 2025 | 2025 | VascX segmentation models | [VascX](projects/vascx.md); [VascX vessels](models/vascx-vessels.md); [VascX A/V](models/vascx-artery-vein.md); [VascX disc](models/vascx-disc.md); [VascX fovea](models/vascx-fovea.md); [VascX quality](models/vascx-quality.md) |
 | Wang 2019 | 2019 | BEAL | [BEAL](models/beal.md) |
+| Wang 2025 | 2025 | RetiZero | [RetiZero](models/retizero.md) |
+| Wang 2026 | 2026 | RETFound Plus | [RETFound Plus](models/retfound-plus.md) |
+| Wu 2024 | 2024 | KeepFIT; MM-Retinal | [KeepFIT](models/keepfit.md) |
 | Xie 2021 | 2021 | SegFormer (architecture only) | [SegFormer disc/cup](models/segformer-disc-cup.md) |
+| Yang 2024 | 2024 | ViLReF (preprint) | [ViLReF](models/vilref.md) |
+| Yu 2024 | 2024 | UrFound | [UrFound](models/urfound.md) |
 | Zhou 2021 | 2021 | BF-Net / Learning-AVSegmentation | [BF-Net](models/bf-net.md); [AutoMorph A/V](models/automorph-artery-vein.md) |
 | Zhou 2021 | 2021 | SEGAN vessel segmenter | [SEGAN](models/segan-vessel.md) |
 | Zhou 2022 | 2022 | AutoMorph pipeline | [AutoMorph](projects/automorph.md); [AutoMorph disc/cup](models/automorph-disc-cup.md); [AutoMorphalyzer](projects/automorphalyzer.md); [AutoMorphClass](projects/automorphclass.md) |
+| Zhou 2023 | 2023 | RETFound | [RETFound](models/retfound.md) |
+| Zhou 2026 | 2026 | RETFound's Moorfields and Shanghai checkpoints | [RETFound](models/retfound.md) |
+| Zoellin 2024 | 2024 | DINORET (preprint) | [DINORET](models/dinoret.md) |
 | — | — | Retina-MVP A/V: no paper | [Retina-MVP A/V](models/retina-mvp-av.md) |
 | — | — | SegFormer disc/cup weights: no paper | [SegFormer disc/cup](models/segformer-disc-cup.md) |
 
 Two Liu 2022 rows and two Zhou 2021 rows are different papers. Vargas 2025 here is the TVST *VascX
-Models* paper, not the RAV dataset preprint in 4.1.
+Models* paper, not the RAV dataset preprint in 4.1. Wang 2026 here is RETFound Plus, not
+the FunPiQ paper in 4.1.
 
 ### 4.3 Other project and incidental papers
 

@@ -81,6 +81,10 @@ many cameras, and no curated dataset supplies them.
   its accuracy on the EyeQ test split, and [VascX quality](../models/vascx-quality.md) trains on all 28,792 (VascX paper, Table 1). **So three of the
   quality models in this catalogue share their training labels**, and neither can be evaluated on EyeQ against the other in a way that favours
   neither.
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md),
+  [UrFound](../models/urfound.md), [RetiZero](../models/retizero.md),
+  [RETFound](../models/retfound.md) and [DINORET](../models/dinoret.md) were pre-trained on these
+  photographs, so a result here is not held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** Mixed, by image.
 - **What it can answer:** quality grading at a scale nothing else approaches. It cannot answer
   held-out quality performance for either catalogued model.

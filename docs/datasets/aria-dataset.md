@@ -116,15 +116,18 @@ or more, so fine capillaries sit at or below a pixel wide.
 
 ## 6. Use as a benchmark
 
-- **Catalogued models trained on these images:** None established. No page in `docs/models/` names
-  ARIA as training data, and OCULARNet's training and test lists do not include it.
+- **Catalogued models trained on these images:** None established among the segmentation models. None of
+  their pages names ARIA as training data, and OCULARNet's training and test lists do not include it.
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md) and
+  [UrFound](../models/urfound.md) were pre-trained on these photographs, so a result here is not
+  held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** **Yes** — 576 pixels tall, below the 912 vessel grid and the
   1024 of the newer models, so every score here is on an upsampled image. OCULAR's artery/vein labels
   are themselves drawn on an upsampled rendition (section 4).
 - **What it can answer:** held-out vessel segmentation on an older 50° camera, with a human ceiling
   from the second grader; whether vessel models trained mostly on diabetic and healthy eyes hold up
-  on AMD eyes; and, through OCULAR's layer, artery/vein accuracy on a set no catalogued model has
-  seen — bearing in mind those labels started as OCULARNet's own output.
+  on AMD eyes; and, through OCULAR's layer, artery/vein accuracy on a set no catalogued artery/vein
+  model has seen — bearing in mind those labels started as OCULARNet's own output.
 
 ## 7. Known defects
 

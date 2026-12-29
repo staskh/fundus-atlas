@@ -88,6 +88,8 @@ uv run python -m datasets.fetch_um_resolution --dataset fives
   [OCULARNet](../models/ocularnet.md)'s training list as **FIVES-AV** — a separate artery/vein
   annotation of 75 of these photographs, through [REYIA](reyia.md) — so those images are in-sample
   for that model even though this vessel annotation is not.
+  **Foundation models:** [RetiZero](../models/retizero.md) was pre-trained on these photographs, so
+  a result here is not held out for it, nor for a model built on it.
 - **Below a model's measuring grid:** No. At 2048 it is above every grid in
   [MODELS.md](../MODELS.md), so it is downsampled before measurement, which loses the thinnest
   vessels its annotation contains.

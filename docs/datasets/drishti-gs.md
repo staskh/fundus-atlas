@@ -2,8 +2,8 @@
 
 101 photographs from an Indian glaucoma clinic with the optic disc and cup marked by **multiple
 experts**, distributed as soft maps that show where the experts agreed and where they did not. It is
-small, it is widely reported in the disc/cup literature, and it is held out of every model in this
-catalogue — which makes it useful for literature comparison even though it is too small to settle a
+small, it is widely reported in the disc/cup literature, and no disc-and-cup model in this
+catalogue learned from its labels — which makes it useful for literature comparison even though it is too small to settle a
 generalisation question.
 
 ## 1. What it is
@@ -54,6 +54,9 @@ generalisation question.
   [BEAL](../models/beal.md) and [ISFA](../models/isfa.md) use Drishti-GS as their **unlabelled target
   domain**, so those two have seen these photographs without their labels — legitimate for
   unsupervised domain adaptation, and it means Drishti-GS is not a blind test for either.
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md) and
+  [UrFound](../models/urfound.md) were pre-trained on these photographs, so a result here is not
+  held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** No.
 - **What it can answer:** comparability with a large disc/cup literature, and — through the soft maps
   — how a model's boundary sits relative to the region experts disagreed about.

@@ -55,6 +55,9 @@ ceiling.
 
 - **Catalogued models trained on these images:** [SEGAN vessel segmenter](../models/segan-vessel.md),
   as part of AutoMorph's `ALL-SIX` combination. In-sample for that model.
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md) and
+  [UrFound](../models/urfound.md) were pre-trained on these photographs, so a result here is not
+  held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** **Yes** — 700×605 sits below the 912 vessel grid and every
   larger one, so scores here are computed on upsampled images.
 - **What it can answer:** comparability with the oldest literature, and — through the second

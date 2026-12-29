@@ -1,7 +1,7 @@
-# Segmentation and classification models
+# Segmentation, classification and foundation models
 
-Single trained networks that turn a colour-fundus photograph into masks, landmark locations or a
-grade. Each row links to a detail page describing that model: what it produces, what it was trained
+Single trained networks that turn a colour-fundus photograph into masks, landmark locations, a grade,
+or a general-purpose summary that others adapt to a task. Each row links to a detail page describing that model: what it produces, what it was trained
 on, where its weights are, what its authors report about it, and which catalogued pipelines run it.
 
 Models that go on to compute vessel width, tortuosity or other measurements are pipelines, and are
@@ -71,10 +71,52 @@ Grouped by purpose. Within each group the most recently committed model comes fi
 | [RLAD](models/rlad.md) | **Synthetic photographs**, conditioned on a vessel, disc/cup and lesion layout — for training data, not measurement | Diffusion transformer (DiT-XL/2), plus three SwinV2 layout segmenters | 512² generated; layout read at up to 2048² | UZLF, GRAPE, MESSIDOR, PAPILA, MAGREB, ENRICH, EyePACS, G1020, IDRiD, ODIR and three more | **No** | Yes, in the repository | **Contradictory**: LICENSE is Apache-2.0, README says CC BY-NC 4.0 | — | 2025-07 | 2026-09-17 |
 | [SuperRetina](models/superretina.md) | Keypoints matching one photograph to another of the same eye | Keypoint detector and descriptor, SuperPoint family | 512² (points and a transform) | See the paper | Yes | Yes, upstream | **None stated**, weights included | — | 2023-02 | 2026-09-12 |
 
+### 1.6 Foundation — general-purpose encoders, to be adapted
+
+A foundation model has looked at a very large number of photographs and learned to summarise one as a
+list of numbers. **It answers no clinical question as downloaded**: somebody still has to train a final
+step on labelled cases. Those marked *photograph-to-phrase match* can also say which of several written
+descriptions fits a photograph best, without that step.
+
+| Model | Produces | Architecture | Grid (in → out) | Trained on | Weights | Training code | License | Used by | Last commit | Last checked |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [RET-CLIP](models/ret-clip.md) | Feature vector; **photograph-to-phrase match**, **Chinese text** | ViT-B/16 with Chinese RoBERTa | 224², a left and right pair (no mask) | Beijing Tongren Hospital, 193,865 patients | Yes | Yes, in the repository | **CC BY-NC 4.0 — non-commercial** | — | 2026-12 | 2026-12-29 |
+| [RETFound Plus](models/retfound-plus.md) | Feature vector, learned from repeat visits | ViT-L/16 | 224² centre crop (no mask) | Shanghai cohorts, 1.3M photographs | Yes | Fine-tuning only | **CC BY-NC 4.0 — non-commercial** | — | 2026-12 | 2026-12-29 |
+| [RETFound](models/retfound.md) | Feature vector | ViT-L, five fundus checkpoints | 224² centre crop (no mask) | Moorfields (diabetic patients) and Kaggle EyePACS, 904,170; siblings on Moorfields or Shanghai | Yes, behind an access form | Fine-tuning only | **CC BY-NC 4.0 — non-commercial** | — | 2026-11 | 2026-12-29 |
+| [RFM](models/rfm.md) | Feature vector | ViT-B/16 from DINOv3, 64M parameters | 336² (no mask) | North East London screening, 4.3M photographs | Yes | Final step only | Code MIT; weights DINOv3 License | — | 2026-10 | 2026-12-29 |
+| [ViLReF](models/vilref.md) | Feature vector; **photograph-to-phrase match**, **Chinese text** | ViT-B/16 or ResNet-50, with Chinese RoBERTa | 224² (no mask) | Beijing Tongren Hospital, 451,956 photographs | Yes | Yes, per the README | **None stated**, weights included | — | 2026-08 | 2026-12-29 |
+| [M-FunFound](models/m-funfound.md) | Feature vector | ResNet-50, trained on normal against abnormal | 512² (no mask) | Seoul health-check centre, 113,645 photographs | Yes | No | **Contradictory**: README says CC BY-NC 4.0, LICENSE says CC BY-NC-SA 4.0 | — | 2026-05 | 2026-12-29 |
+| [EyeCLIP](models/eyeclip.md) | Feature vector; **photograph-to-phrase match** | CLIP ViT-B/32 | 224² centre crop (no mask) | 227 Chinese hospitals, 2.8M images of 11 kinds | Yes | Yes, in the repository | **None stated**, weights included | — | 2026-03 | 2026-12-29 |
+| [UrFound](models/urfound.md) | Feature vector | ViT-B/16 | 224² (no mask) | 25 public photograph collections, 103,786, and OCT | Yes | Yes, in the repository | MIT | — | 2025-12 | 2026-12-29 |
+| [FLAIR](models/flair.md) | Feature vector; **photograph-to-phrase match** | ResNet-50 with BioClinicalBERT | 512², padded (no mask) | 31 public collections by the training script | Yes | Yes, in the repository | Apache-2.0, weights included | — | 2025-11 | 2026-12-29 |
+| [PRETI](models/preti.md) | Feature vector, learned with **age and sex** | ViT-B | 224² (no mask) | Six institutions **including UK Biobank**, 1.0M photographs | Yes | Yes, in the repository | **None stated**, weights included | — | 2025-08 | 2026-12-29 |
+| [RetiZero](models/retizero.md) | Feature vector; **photograph-to-phrase match** | RETFound frozen, with adapters; BioClinicalBERT | 224² (no mask) | Public collections, journals and web, 341,896 pairs | Yes | Yes, in the repository | **None stated**; contains RETFound, CC BY-NC 4.0 | — | 2025-07 | 2026-12-29 |
+| [DINORET](models/dinoret.md) | Feature vector | DINOv2 ViT-B/14, three variants | 224² (no mask) | Kaggle EyePACS, DDR, AIROGS | On request, approved by hand | Fine-tuning only | **CC BY-NC 4.0 — non-commercial** | — | 2025-06 | 2026-12-29 |
+| [RETFound-Green](models/retfound-green.md) | Feature vector | ViT-S/14 from DINOv2 | 392² (no mask) | AIROGS, DDR, ODIR-2019 — 75,000 photographs | Yes | Yes, in the repository | **Custom, non-commercial; bars any project with industry involvement** | — | 2025-06 | 2026-12-29 |
+| [VisionFM](models/visionfm.md) | Feature vector | ViT-B/16, one encoder per image type | 224² (no mask) | 3.4M images of eight kinds; fundus share not established | Yes | Yes, in the repository | **CC BY-NC 4.0 — non-commercial** | — | 2025-06 | 2026-12-29 |
+| [RETFound-DE](models/retfound-de.md) | Feature vector | ViT-L/16 | 224² centre crop (no mask) | About 1M generated photographs, then 150,786 real | Yes | Yes, in the repository | **CC BY-NC 4.0 — non-commercial** | — | 2024-08 | 2026-12-29 |
+| [KeepFIT](models/keepfit.md) | Feature vector; **photograph-to-phrase match** | ResNet-50 with BioClinicalBERT | 512², padded (no mask) | 30 public collections, and captions from four atlases | Yes | Yes, in the repository | **None stated**, weights included | — | 2024-05 | 2026-12-29 |
+
+**Where the authors tested cardiovascular outcomes.** Most did not. These are the authors' own figures on
+different people with different definitions, so **the rows cannot be ranked against each other**.
+*Internal* means tested on the population the model was adapted on; *external* means on another.
+
+| Model | Outcome | Internal | External |
+| --- | --- | --- | --- |
+| [EyeCLIP](models/eyeclip.md) | Stroke; heart attack | AUROC 0.641; 0.596 (UK Biobank) | Not reported |
+| [PRETI](models/preti.md) | Coronary artery calcium, present-day | AUROC 0.899 | Not reported |
+| [RETFound](models/retfound.md) | 3-year heart failure; heart attack; ischaemic stroke | AUROC 0.794; 0.737; 0.754 | AUROC 0.674; 0.594; 0.586 (UK Biobank) |
+| [RETFound Plus](models/retfound-plus.md) | 5-year stroke; heart attack; hypertension | C-index 0.812; 0.944; 0.753 | Weaker than internal; levels not recorded here |
+| [RFM](models/rfm.md) | 3-year heart attack; ischaemic stroke | AUROC 0.665; 0.677 | AUROC 0.664; 0.685 (UK Biobank) |
+
+No comparison with an established clinical risk score was found for any of them, and **no
+cardiovascular version of any of these models was found for download**. The other eleven pages record
+no cardiovascular test in the material read.
+
 ## 2. How to read this table
 
-- **Purpose groups** — every model belongs to exactly one of five: quality, vessels, artery/vein,
-  disc/cup, other. A repository that publishes several models appears once per model, in the group
+- **Purpose groups** — every model belongs to exactly one of six: quality, vessels, artery/vein,
+  disc/cup, other, foundation. A repository that publishes several models appears once per model, in the group
   each belongs to, because a reader comparing artery/vein models needs one row per model rather than
   one row per release.
 - **Grid (in → out)** — the pixel raster the model works on: the size the image is resampled to
@@ -86,7 +128,9 @@ Grouped by purpose. Within each group the most recently committed model comes fi
   where the grid is set in code, because papers and model cards usually omit it.
 - **Trained on** — the datasets used to fit the model. A model cannot be fairly evaluated on a
   dataset it was trained on, so this column decides which benchmarks mean anything for a given
-  model. `Unclear` means the papers or code did not state a split.
+  model. `Unclear` means the papers or code did not state a split. For a foundation model this is what
+  it was *pre-trained* on: it saw those photographs, usually without their labels, so they are not
+  held out either.
 - **Architecture** — `ensemble of N` matters: running one member of an ensemble is not the same model
   as the published one, and some pipelines do exactly that to save time.
 - **Weights** — whether trained weights can be obtained from the authors. `Unknown` means we could
@@ -205,9 +249,10 @@ retinal vessel U-Nets, neither with a publication or a stated evaluation, so nei
 The rest of the fundus material there is disease classification or general-purpose models, which is
 a different task from vascular segmentation and out of this catalogue's scope:
 [R-FAMNet](https://www.kaggle.com/models/kunalsinghh25/r-famnet-retinal-disease-classification),
-[MaxGRNet](https://www.kaggle.com/models/fuyadhasanbhoyan/maxgrnet),
-[a RETFound copy](https://www.kaggle.com/models/tantai31124/retfound-mae-fundus) and
-[Qwen-VL fine-tunes](https://www.kaggle.com/models/durgeshrao9993/qwen-2-5-vl-7b-finetuned).
+[MaxGRNet](https://www.kaggle.com/models/fuyadhasanbhoyan/maxgrnet) and
+[Qwen-VL fine-tunes](https://www.kaggle.com/models/durgeshrao9993/qwen-2-5-vl-7b-finetuned). There is
+also [a RETFound copy](https://www.kaggle.com/models/tantai31124/retfound-mae-fundus); the original is
+catalogued as [RETFound](models/retfound.md).
 
 ### 4.3 Hugging Face
 
@@ -225,11 +270,9 @@ but **the project's stated purpose is the same as this atlas's** — "the report
 are not always consistent in the literature. Our goal is to provide a fair comparison between
 different models using the same datasets and evaluation protocol" — which makes it a precedent worth
 reading before designing our own comparison tables, and a model of how to put metrics in a card.
-Also out of scope by task: foundation and vision-language models, including
-[RETFound](https://huggingface.co/YukunZhou/RETFound_mae_natureCFP) (by AutoMorph's first author) and
-its [copies](https://huggingface.co/bitfount/RETFound_MAE),
+Also out of scope by task: chat-style models that answer questions about a photograph in prose —
 [Fundus-R1](https://huggingface.co/Kimokcheon/Fundus-R1-7B) and
-[RetinaVLM](https://huggingface.co/manifestasi/RetinaVLM-300M); and
+[RetinaVLM](https://huggingface.co/manifestasi/RetinaVLM-300M) — and
 [face-detection models](https://huggingface.co/py-feat/retinaface) that merely share the "retina"
 name.
 
@@ -280,6 +323,22 @@ small GitHub repositories fine-tuning it for retinal vessels:
 None of those four is catalogued: no publication was found and none has more than zero stars.
 **The eight-dataset evaluation is worth revisiting for the comparison tables** as prior work, if a
 paper appears.
+
+### 4.5 Foundation models
+
+Looked for in published comparisons, on GitHub and on Hugging Face, 2026-12-29. Left out:
+
+- **Weights not released** — [RET-CLIP+](https://github.com/sStonemason/RET-CLIP-PLUS), code only, and
+  [ReVision](https://arxiv.org/abs/2512.14499), promised on publication. ReVision reports 5-year
+  cardiovascular prediction on UK Biobank, so it is worth checking again.
+- **A different kind of image** — RetFiner and RETFound's `mae_natureOCT` checkpoint read OCT scans.
+- **Undocumented** — MM-Fundus-CLIP on Hugging Face, with no paper and no statement of its training data.
+- **Copies** — RETFound re-uploads, such as
+  [bitfount/RETFound_MAE](https://huggingface.co/bitfount/RETFound_MAE). Use the authors' own records.
+- **Not fundus models** — DINOv2, DINOv3 and CLIP, trained on everyday pictures. Several rows of section
+  1.6 start from them.
+
+This list is what the search found, not proof that nothing else exists.
 
 ## 5. Adding a model
 

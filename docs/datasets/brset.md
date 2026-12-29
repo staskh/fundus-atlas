@@ -55,7 +55,10 @@ patients, no shared photographs.
 
 ## 6. Use as a benchmark
 
-- **Catalogued models trained on these images:** None established — held out of every model here.
+- **Catalogued models trained on these images:** None established among the segmentation and quality models.
+  **Foundation models:** [FLAIR](../models/flair.md) and [KeepFIT](../models/keepfit.md) were
+  pre-trained on these photographs, so a result here is not held out for them, nor for a model built
+  on them.
 - **Below a model's measuring grid:** No, generally.
 - **What it can answer:** whether a quality grader or a vessel model behaves the same on a Brazilian
   screening population as on the North American one behind EyeQ, with demographics available to

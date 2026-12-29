@@ -63,6 +63,9 @@ photographs.
   disc-and-cup model, so it is not fully held out for that model, and [RLAD](../models/rlad.md) trains its
   generator on IDRiD's lesion training split. [VascX disc](../models/vascx-disc.md) trains on the 81 segmentation photographs and
   [VascX fovea](../models/vascx-fovea.md) on all 516 (VascX paper, Table 1).
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md) and
+  [RetiZero](../models/retizero.md) were pre-trained on these photographs, so a result here is not
+  held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** No — far above every grid in [MODELS.md](../MODELS.md).
 - **What it can answer:** disc segmentation at native high resolution on an Indian population, under
   a permissive licence; and, paired with RETA, how much a fourfold downsizing costs a vessel

@@ -12,7 +12,8 @@ It maps the field:
 - **1.1 Datasets** — which public fundus datasets exist, who owns them, what license they carry,
   what is actually annotated in them.
 - **1.2 Segmentation models** — which models trace anatomy in a fundus photograph: blood vessels,
-  arteries against veins, and the optic disc and cup.
+  arteries against veins, and the optic disc and cup. The same catalogue holds the foundation models,
+  general-purpose encoders that others adapt to a task.
 - **1.3 Biomarker calculations** — which methods turn those traced outlines into numbers, such as
   vessel width, tortuosity, and CRAE.
 - **1.4 Projects** — publicly available pipelines that combine several segmentation models and
@@ -83,7 +84,7 @@ Skills that exist today:
 
 - **5.3** `document-project` — cataloguing a project: the page structure in `docs/projects/` and the
   columns of the `docs/PROJECTS.md` summary table.
-- **5.4** `document-model` — cataloguing a segmentation or classification model: the page structure
+- **5.4** `document-model` — cataloguing a segmentation, classification or foundation model: the page structure
   in `docs/models/` and the columns of the `docs/MODELS.md` summary table.
 - **5.5** `document-biomarker` — cataloguing a biomarker: its row on one of the family pages in
   `docs/biomarkers/` and in the `docs/BIOMARKER-NAMES.md` vocabulary, from which the

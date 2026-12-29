@@ -173,6 +173,9 @@ figure to read automated disc results against, rather than assuming one.
   [OCULARNet-nano](../models/ocularnet-nano.md), [VascX vessels](../models/vascx-vessels.md) and [VascX artery/vein](../models/vascx-artery-vein.md) (via HRF-AV) (VascX paper, Table 1), and [LUNet](../models/lunet.md) uses a cropped HRF
   as external test data. **A score on HRF is in-sample for almost every vessel and artery/vein model
   in this catalogue.**
+  **Foundation models:** [FLAIR](../models/flair.md), [KeepFIT](../models/keepfit.md) and
+  [UrFound](../models/urfound.md) were pre-trained on these photographs, so a result here is not
+  held out for them, nor for a model built on them.
 - **Below a model's measuring grid:** No — far above it, so it is downsampled heavily before
   measurement.
 - **What it can answer:** what human disagreement on the optic disc looks like; how a model behaves

@@ -1,13 +1,13 @@
 ---
 name: document-model
-description: Catalogue a fundus segmentation or classification model — a single trained network that turns a colour-fundus photograph into masks, landmarks or a grade, without computing biomarkers — as a page in docs/models/ plus a row in the docs/MODELS.md summary table. Use when adding, updating, or reviewing a model entry in Fundus Atlas.
+description: Catalogue a fundus segmentation, classification or foundation model — a trained network that turns a colour-fundus photograph into masks, landmarks, a grade or a general-purpose feature vector, without computing biomarkers — as a page in docs/models/ plus a row in the docs/MODELS.md summary table. Use when adding, updating, or reviewing a model entry in Fundus Atlas.
 ---
 
 # Documenting a model
 
 A **model** here means one trained network doing one task: one architecture, one set of published
 weights, one kind of output. Vessel segmenters, artery/vein classifiers, optic disc and cup
-segmenters, fovea locators and image-quality graders are models. A pipeline that goes on to compute
+segmenters, fovea locators, image-quality graders and foundation models are models. A pipeline that goes on to compute
 vessel width or tortuosity is a **project**, catalogued by the `document-project` skill instead.
 
 **One model, one page — even when several are released together.** A project that publishes five
@@ -22,6 +22,9 @@ model, not one entry per release. Apply these boundaries:
   entry; record the count in the architecture section.
 - **A smaller or larger variant released alongside is its own page** when it has its own weights,
   because a reader must be able to tell which one produced a result.
+- **Foundation checkpoints released as one family share a page** when they have the same task and the
+  same encoder size and differ only in what they were pre-trained on or by which objective. List
+  every checkpoint in section 7 and name the one each result in section 8 came from.
 
 The two catalogues answer different questions. A project page answers "what will this software give
 me?"; a model page answers "where did this mask come from, what was it trained on, and may I trust
@@ -52,7 +55,7 @@ Use `template.md` verbatim and keep its section numbering. The sections are:
 3. **Major publications by the authors** — the paper that introduced the model, with a DOI or stable
    link, plus any later paper that changed it. **Where that paper has a page under `docs/papers/`,
    link it.**
-4. **What it produces** — begins with the **purpose class**, which is one of exactly five values
+4. **What it produces** — begins with the **purpose class**, which is one of exactly six values
    and never a new one:
 
    | Purpose | What belongs in it |
@@ -61,6 +64,7 @@ Use `template.md` verbatim and keep its section numbering. The sections are:
    | `vessels` | Blood vessels as a single class, artery and vein not distinguished |
    | `artery/vein` | Arteries separated from veins, including models that add a crossings class |
    | `disc/cup` | The optic disc, the optic cup, or both |
+   | `foundation` | A general-purpose encoder, pre-trained on many photographs to be adapted to other tasks: it returns a feature vector, or a match between a photograph and a phrase, rather than a finished answer |
    | `other` | Anything else — fovea location, lesions, landmarks |
 
    A model that does two of these is two models and therefore two pages (see the boundaries above).
@@ -117,6 +121,18 @@ Use `template.md` verbatim and keep its section numbering. The sections are:
 A section that does not apply stays in the page, marked `Not applicable` with a short reason. A
 section whose answer could not be established is marked `Unknown` — never filled with a guess.
 
+### 2.1 What a foundation model's page must also say
+
+- **What still has to be trained.** The published weights answer no clinical question by themselves.
+  Say whether any task-specific weights were released, and for which tasks.
+- **Pre-training counts as training data.** Section 6 lists it, because a photograph seen without its
+  label is still not held out. Read the dataset list from the training script as well as the paper:
+  a collection the authors *assembled* may include sets they kept back for testing.
+- **Cardiovascular and other systemic outcomes**, wherever the authors tested them, go in section 8
+  with the outcome, the horizon in years, the cohort, and **internal and external results on separate
+  rows**. Say whether the result was compared with age and sex, or with a clinical risk score. Where
+  none was tested, say so.
+
 ## 3. Rules that apply to every entry
 
 - **3.1 Reference, never redistribute.** Link to the authors' repository, weights and datasets at
@@ -136,7 +152,7 @@ section whose answer could not be established is marked `Unknown` — never fill
 ## 4. The summary table
 
 `docs/MODELS.md` groups models into one table per purpose class — quality, vessels, artery/vein,
-disc/cup, other — in that order, so a reader looking for one kind of model sees only those. Within
+disc/cup, other, foundation — in that order, so a reader looking for one kind of model sees only those. Within
 each table, rows are sorted by last commit with the most recently committed model first; models
 whose most recent commit falls in the same month are ordered alphabetically. The columns are:
 
